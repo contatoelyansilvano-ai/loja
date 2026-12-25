@@ -1,0 +1,87 @@
+<style>
+.pc{position:relative;--k:.475;--t:142px;color:#F4F4F2;padding-bottom:32px}.pc *{box-sizing:border-box}
+.pc-s{position:relative;height:370px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.pc-s.on{cursor:grabbing}
+.pc-n{position:absolute;left:0;right:0;top:8px;height:100px;display:flex;align-items:center;justify-content:center;font:400 100px/1 Anton,Oswald,sans-serif;text-transform:uppercase;white-space:nowrap;pointer-events:none}.pc-n span{flex:none}
+.pc-g{position:absolute;left:50%;top:calc(var(--t) - 240px*var(--k));width:0;height:0;will-change:transform}
+.pc-g img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.pc-c{left:calc(-49px*var(--k));top:calc(-707px*var(--k));width:calc(76px*var(--k));height:calc(711px*var(--k))}
+.pc-w{left:calc(-257px*var(--k));top:0;width:calc(530px*var(--k));height:calc(730px*var(--k));visibility:hidden}.pc-w.v{visibility:visible}
+.pc-a{position:absolute;top:calc(var(--t) + 78px);width:74px;height:96px;border:0;background:none;color:#F4F4F2;cursor:pointer;padding:0;font:400 16px/1.12 Anton,Oswald,sans-serif;text-transform:uppercase}
+.pc-a svg{width:22px;height:22px;display:block;margin:0 auto 7px;fill:none;stroke:currentColor;stroke-width:2}.pc-a span{display:block;height:38px;padding:0 5px;color:#C4C4C4}.pc-p{left:max(0px,calc(50% - 250px))}.pc-x{right:max(0px,calc(50% - 250px))}
+.pc-m{display:flex;align-items:baseline;justify-content:center;gap:12px;padding:2px 0 16px;color:#F4F4F2!important;text-decoration:none!important}
+.pc-m b{font:400 31px/1.1 Anton,Oswald,sans-serif;text-transform:uppercase}.pc-m span{font:600 18px/1 Inter,sans-serif;color:#D0D0D0;white-space:nowrap}
+.pc-b{height:54px;display:flex;align-items:center;justify-content:center;font:400 20px/1 Anton,Oswald,sans-serif;text-transform:uppercase;text-decoration:none!important;background:#FFCD00;color:#000!important}
+.pc-b.o{margin-top:10px;background:none;color:#F4F4F2!important;border:1.5px solid #444}
+.pc-i{margin:12px 0 0;text-align:center;font:14px/1.5 Inter,sans-serif;color:#C9C9C9}
+.pc :focus-visible{outline:2px solid #FFCD00;outline-offset:2px}
+.pc-t{max-width:440px;margin:0 auto}
+@media(min-width:1200px){
+.pc{--k:.66;--t:226px}.pc-s{height:576px}.pc-n{height:178px;top:10px}
+.pc .container{position:relative}.pc-t{position:absolute;z-index:2;left:16px;bottom:8px;width:264px;margin:0}
+.pc-m{display:block;width:fit-content;padding-bottom:20px}.pc-m b{display:block;font-size:46px;line-height:1.08;white-space:nowrap}.pc-m span{display:block;margin-top:8px;font-size:22px}.pc-i{text-align:left;white-space:nowrap}
+.pc-a{top:336px;width:110px;height:110px;font-size:20px}.pc-a span{height:46px;padding:0}.pc-p{left:calc(50% - 285px)}.pc-x{right:calc(50% - 285px)}}
+/* vitrines da home: título e botão no mesmo padrão */
+:is(#ns-section-pp_vendidos,#ns-section-featured_products) .heading-block{font-family:Anton,Oswald,sans-serif!important;font-weight:400!important;letter-spacing:.01em;line-height:.96!important}:is(#ns-section-pp_vendidos,#ns-section-featured_products) .product-item{display:flex;flex-direction:column}:is(#ns-section-pp_vendidos,#ns-section-featured_products) :is(.product-item-information,.product-item-link){flex:1}:is(#ns-section-pp_vendidos,#ns-section-featured_products) .product-item-price-container{margin-top:auto}
+#ns-section-pp_vendidos .product-item .btn,#ns-section-featured_products .product-item .btn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;padding-top:0;padding-bottom:0;font-size:16px}
+@media(min-width:768px){#ns-block-ver_todos,#ns-block-view_all{max-width:320px}}
+</style>
+<section class="pc" id="pc" aria-label="Estilos de chaveiro">
+<div class="pc-s" id="pcS">
+<div class="pc-n" aria-hidden="true"><span id="pcN">De época</span></div>
+<div class="pc-g" id="pcG"><img class="pc-c" src="https://dcdn-us.mitiendanube.com/stores/008/340/292/media/8f8a325a-chat-baa99fd751c9/source.webp" alt="" width="76" height="711"></div>
+<button type="button" class="pc-a pc-p" id="pcP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><span></span></button>
+<button type="button" class="pc-a pc-x" id="pcX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg><span></span></button>
+</div>
+<div class="container"><div class="pc-t">
+<a class="pc-m" id="pcL" href="https://pecaparalela.com/produtos/chaveiro-roda-castelinho-1eocx/"><b id="pcM">Castelinho</b></a>
+<a class="pc-b" id="pcB" href="https://pecaparalela.com/chaveiros/de-epoca/">Ver chaveiros de época</a>
+<a class="pc-b o" href="https://pecaparalela.com/chaveiros/">Ver todos os chaveiros</a>
+<p class="pc-i">Levando 2: 10% off. Levando 4: frete grátis.</p>
+</div></div>
+</section>
+<script>
+(function(){
+const U='https://pecaparalela.com/',P=U+'produtos/chaveiro-roda-',I='https://dcdn-us.mitiendanube.com/stores/008/340/292/media/';
+// estilo, endereço, como fica no botão, [nome, imagem, endereço do produto]
+const E=[
+['De época','de-epoca','de época',[['Castelinho','ed3c97e0-chat-fb28b5daf616','castelinho-1eocx'],['Mexerica','b0d90413-chat-157c7e5cd4f1','mexerica-18hxk'],['Gaúcha','0e021e8e-chat-a95b6cf5c208','gaucha-d2mk3'],['Cruz de Malta','2cd2e751-chat-cfef5eb2f87d','cruz-de-malta-hcgn4']]],
+['Perfil alto','perfil-alto','perfil alto',[['Gol Bola GTI','f751f0fd-chat-2b6f18bda123','gol-bola-gti-1ox1i'],['Civic SI','a28dbd75-chat-7546411ffa81','civic-si-4we7s'],['Marea Turbo','c81880b1-chat-69409ccdca16','marea-turbo-wxrmv'],['Snowflake','06ea7d80-chat-3b18bd964d88','snowflake-6n1sn']]],
+['Perfil baixo','perfil-baixo','perfil baixo',[['BBS RS','a47930a4-chat-0799d1bda183','bbs-rs-12nt0'],['Tijolinho','82b24247-chat-63ba7069da6e','tijolinho-ww9j0'],['Saveiro Surf','965e7211-chat-503602f5ce2a','saveiro-surf-a9ghh'],['Pingo d’Água','e68c51d6-chat-6dacbf5bae8d','pingo-dagua-1pa6b']]],
+['Off-road','off-road','off-road',[['F1000','ff8d0d4a-chat-134e893df1e2','f1000-lzkvr'],['Hilux SRX','6d0a2bec-chat-ec9a31593eac','hilux-srx-596y0'],['D20','cb13f52d-chat-838e43276da2','d20-os2z0'],['S10','0d0c80da-chat-256101e2de31','s10-1glzy']]],
+['Drift','drift','drift',[['TE37','9756d17e-chat-f52d92e62fbb','te37-1ombk']]]];
+const M=[],first=[];E.forEach((e,i)=>{first[i]=M.length;e[3].forEach(m=>M.push([...m,i]))});
+const $=i=>document.getElementById(i),C=$('pc'),S=$('pcS'),G=$('pcG'),N=$('pcN'),L=$('pcL'),B=$('pcB');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=E.length,vez=E.map(()=>0);
+let cur=-1,sty=-1,a=0,v=0,y=0,vy=0,drag=null,moved=0,next=null,raf=0,last=0,seen=true;
+const pic=M.map(m=>{const i=new Image();i.className='pc-w';i.alt='Chaveiro '+m[0];i.draggable=false;return i});
+const load=i=>pic[i].ok||(pic[i].ok=(G.append(pic[i]),pic[i].src=I+M[i][1]+'/source.webp',pic[i].decode().catch(()=>{})));
+function fit(){const b=N.parentNode,ac=/[À-Ý]/.test(N.textContent.toUpperCase());N.style.fontSize='100px';const w=N.offsetWidth;N.style.fontSize=Math.min(b.clientHeight*(ac?.8:.92),(b.clientWidth-(innerWidth<1200?32:220))/w*100)+'px';N.style.transform=ac?'translateY(7%)':''}
+function style(e){if(e===sty)return;sty=e;N.textContent=E[e][0];B.href=U+'chaveiros/'+E[e][1]+'/';B.textContent='Ver chaveiros '+E[e][2];
+ [['pcP',-1],['pcX',1]].forEach(b=>{const n=E[(e+b[1]+Q)%Q][0];$(b[0]).lastElementChild.textContent=n;$(b[0]).setAttribute('aria-label','Ver '+n)});fit()}
+function show(i){load(i);if(cur>=0)pic[cur].classList.remove('v');cur=i;pic[i].classList.add('v');$('pcM').textContent=M[i][0];L.href=P+M[i][2]+'/';style(M[i][3])}
+function draw(){const k=parseFloat(getComputedStyle(C).getPropertyValue('--k'));G.style.transformOrigin='0 '+(-420*k)+'px';G.style.transform=`translateY(${y}px) rotate(${a}deg)`}
+function step(t){raf=0;const d=Math.min(.032,(t-last)/1000||.016);last=t;
+ for(let n=0;n<2;n++){const h=d/2;
+  if(!drag){v+=(-46*a-2.1*v)*h;a+=v*h}
+  if(next!==null){vy-=9000*h;y+=vy*h;if(y<-S.clientHeight-20){show(next[0]);v=next[1]*70;a=-next[1]*5;next=null;vy=0}}
+  else{vy+=(-420*y-26*vy)*h;y+=vy*h}}
+ draw();
+ if(seen&&(drag||next!==null||Math.abs(a)>.03||Math.abs(v)>.1||Math.abs(y)>.2||Math.abs(vy)>1))go();else if(!drag&&next===null){a=v=y=vy=0;draw()}}
+function go(){if(!raf){if(!last||performance.now()-last>60)last=performance.now();raf=requestAnimationFrame(step)}}
+// passar pro lado troca o estilo; cada volta mostra outro modelo dele
+function to(e,dir){if(next)return;e=(e+Q)%Q;const l=E[e][3].length,i=first[e]+vez[e]++%l;load(i).then(()=>{if(calm)show(i);else{next=[i,dir];go()}})}
+$('pcP').onclick=()=>to(sty-1,-1);
+$('pcX').onclick=()=>to(sty+1,1);
+S.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;drag={x:e.clientX,a:a,t:e.timeStamp};moved=0;v=0;S.setPointerCapture(e.pointerId);S.classList.add('on');go()});
+S.addEventListener('pointermove',e=>{if(!drag){if(e.pointerType==='mouse'&&!calm&&Math.abs(a)<6){v-=Math.max(-14,Math.min(14,e.movementX))*.35;go()}return}
+ const dx=e.clientX-drag.x,dt=Math.max(1,e.timeStamp-drag.t),r=innerWidth<1200?300:470,na=Math.max(-34,Math.min(34,drag.a-dx/r*57));
+ v=v*.6+((na-a)/dt*1000)*.4;a=na;drag.t=e.timeStamp;moved=dx});
+function up(){if(!drag)return;drag=null;S.classList.remove('on');v=Math.max(-260,Math.min(260,v));if(Math.abs(moved)>60)to(sty+(moved<0?1:-1),moved<0?1:-1);go()}
+S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
+addEventListener('resize',()=>{fit();draw()});
+new IntersectionObserver(r=>{seen=r[0].isIntersecting;if(seen)go()}).observe(S);
+show(0);vez[0]=1;draw();document.fonts&&document.fonts.ready.then(fit);
+// ao abrir só um balanço leve, sem trocar nada; o resto das imagens vem depois
+load(0).then(()=>{if(!calm){v=34;go()}setTimeout(()=>M.forEach((m,i)=>load(i)),600)});
+})();
+</script>

@@ -1,0 +1,42 @@
+<style>
+.pq-h{font:400 54px/.96 Anton,Oswald,sans-serif;text-transform:uppercase;color:#F4F4F2;margin:0 0 20px}
+.pq-v{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;width:100%}
+.pq-t{display:flex;width:max-content;will-change:transform}
+.pq-t figure{box-sizing:border-box;flex:none;display:grid;grid-template-columns:96px 1fr;width:312px;height:120px;margin:0 8px 0 0;border:1px solid #2A2A2A;color:#F4F4F2}
+.pq-t img{width:96px;height:118px;max-width:none;object-fit:cover;display:block;background:#111;-webkit-user-drag:none}
+.pq-t figure>div{display:flex;flex-direction:column;justify-content:space-between;padding:11px 12px 10px;min-width:0}
+.pq-t blockquote{margin:0;padding:0;border:0;font:500 13px/1.38 Inter,sans-serif;color:#F4F4F2}
+.pq-t figcaption{margin:0;font:400 13px/1 Anton,Oswald,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#FFCD00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pq-t figcaption span{font:400 11px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#A3A3A3;margin-left:6px}
+@media(min-width:768px){.pq-h{font-size:72px}.pq-t figure{grid-template-columns:112px 1fr;width:372px;height:140px;margin-right:12px}.pq-t img{width:112px;height:138px}.pq-t blockquote{font-size:15px}}
+</style>
+<div class="container"><h2 class="pq-h">Quem comprou</h2></div>
+<div class="pq-v" id="pqV"><div class="pq-t" id="pqT"></div></div>
+<script>
+(function(){
+// pra incluir mais um: copia uma linha e troca [foto, o que o cliente falou, nome, por onde]
+const F=[
+['79b83f26-73b0-4dae-b17f-28f2383f0d6d','Chegaram meus adesivos. Qualidade absurda, top top top','Luiz Donizetti','Facebook'],
+['776bec6c-chat-311d6469416e','Chegou aqui, irmão! Ficou muito top, qualidade absurda. Parabéns pelo trabalho!','Giovanni Martinelli',''],
+['6214f5c0-9e4d-4649-ba66-6af1d0889e40','Mano, sensacional qualidade! Obrigado pelos presentes extras','Murilo','WhatsApp'],
+['ae5a778e-chat-050be46e1c86','Top em nego slc, obrigado pelo brinde. Deus te abençoe!','Daniel Filipe',''],
+['980c0f66-b88d-4b53-831d-3d10c5d792b7','Já recebi aqui, tudo certo! E valeu pelos extras!! Ansioso para colar eles na caranga kkkkk','Cliente','WhatsApp'],
+['c0f36fda-1345-45f9-ad39-07bf6945b955','Muito obrigado pelo seu serviço. Tmj','Cliente','WhatsApp']
+];
+const V=document.getElementById('pqV'),T=document.getElementById('pqT'),n=F.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const one=h=>F.map(f=>`<figure${h?' aria-hidden="true"':''}><img src="https://dcdn-us.mitiendanube.com/stores/008/340/292/media/${f[0]}/source.webp" alt="${h?'':'Pedido que o cliente recebeu'}" loading="lazy" draggable="false"><div><blockquote>“${f[1]}”</blockquote><figcaption>${f[2]}${f[3]?`<span>${f[3]}</span>`:''}</figcaption></div></figure>`).join('');
+T.innerHTML=one(0)+one(1);
+const W=()=>T.children[n].offsetLeft-T.children[0].offsetLeft;
+function enche(){while(T.offsetWidth-W()<V.offsetWidth&&T.children.length<n*12)T.insertAdjacentHTML('beforeend',one(1))}
+enche();addEventListener('resize',enche);
+let x=0,v=0,d=null,last=0,raf=0,seen=false,hold=false;
+function step(t){raf=0;const h=Math.min(.05,(t-last)/1000||0);last=t;const w=W();
+ if(!d){v+=((hold||calm?0:24)-v)*Math.min(1,h*2.6);x+=v*h}
+ x=((x%w)+w)%w;T.style.transform=`translate3d(${-x}px,0,0)`;if(seen)raf=requestAnimationFrame(step)}
+V.addEventListener('pointerdown',e=>{d={x:e.clientX,t:e.timeStamp};v=0;V.setPointerCapture(e.pointerId)});
+V.addEventListener('pointermove',e=>{if(!d)return;const m=d.x-e.clientX,q=Math.max(1,e.timeStamp-d.t);x+=m;v=v*.6+m/q*1000*.4;d={x:e.clientX,t:e.timeStamp}});
+const up=()=>{d=null;v=Math.max(-1400,Math.min(1400,v))};V.addEventListener('pointerup',up);V.addEventListener('pointercancel',up);
+V.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});V.addEventListener('pointerleave',()=>hold=false);
+new IntersectionObserver(r=>{seen=r[0].isIntersecting;if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(step)}}).observe(V);
+})();
+</script>
